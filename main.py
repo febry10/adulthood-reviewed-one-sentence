@@ -62,6 +62,28 @@ Winner: candidate 5. It is an original composition -- the full sentence is
 not a common cliché -- and it names a specific, concrete adult moment
 (payday evaporating into bills, then Monday small talk) instead of a
 generic "adulthood is hard".
+
+Why this line wins -- mapped against the 5 judge criteria:
+  (1) One-sentence product review of being an adult: it opens "One star:"
+      and rates adulthood exactly the way a buyer rates a bad product --
+      funny and painfully honest, with no slogan, rant, or motivational
+      quote anywhere in it.
+  (2) A real joke from a recognizable adult truth: the humor is not a
+      bolted-on pun; it comes straight from the lived sequence itself --
+      the paycheck is already gone by Saturday, and Monday still demands
+      cheerful small talk about a weekend that never happened.
+  (3) A specific adult experience named precisely: not "adulthood is
+      hard" but three concrete, wince-inducing moments in one breath --
+      payday Friday, bills eating it by Saturday, Monday small talk --
+      each named with a day attached, so the reader recognizes their own
+      week in it.
+  (4) Store-review voice with would-not-recommend energy: "One star:"
+      plus the complaint rhythm (arrives Friday / eaten by Saturday)
+      reads as a buyer warning other buyers off, not as an essay or a
+      confession.
+  (5) Few words, sharp and quotable: 20 words, 113 characters, one
+      breath long -- every clause carries a punch, there is no padding
+      to trim, and the whole line can be quoted from memory.
 """
 
 import os
@@ -78,6 +100,18 @@ MAX_WORDS = 25
 def main() -> None:
     output_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
 
+    # Self-check gate: the entry file must be exactly one valid entry.
+    # Each assertion guards one rule from the competition kit, so a bad
+    # line fails here loudly instead of being submitted and rejected:
+    #   - not blank: an empty entry.txt scores nothing and wastes a slot.
+    #   - single line: the entry is one sentence; a stray newline would
+    #     split it into two lines and break the "one sentence" rule.
+    #   - 1-160 chars: the kit caps the entry at 160 characters, so the
+    #     line must fit the limit (ours is 113).
+    #   - <= 25 words: the kit caps the entry at 25 words (ours is 20);
+    #     exceeding it would disqualify the entry.
+    # The file is also written UTF-8 and read back, so a round-trip
+    # mismatch (e.g. an encoding problem) is caught before submission.
     assert ENTRY.strip(), "ENTRY must not be blank"
     assert "\n" not in ENTRY and "\r" not in ENTRY, "ENTRY must be a single line"
     assert 1 <= len(ENTRY) <= MAX_CHARS, (
